@@ -1,6 +1,6 @@
 [tools]
 helm = "4.3.3"
-python = "3.15.2"
+python = "3.15.3"
 terraform = "1.17.3"
 duckdb = "2.0.1"
 aws-cli = "2.43.5"
