@@ -1,20 +1,21 @@
 [tools]
-helm = "4.3.2"
-python = "3.15.2"
-terraform = "1.17.2"
-duckdb = "2.0.0"
-aws-cli = "2.41.1"
+helm = "4.3.3"
+python = "3.15.3"
+terraform = "1.17.3"
+duckdb = "2.0.1"
+aws-cli = "2.43.7"
 kind = "0.33.0"
-github-cli = "2.105.0"
+github-cli = "2.107.0"
 jq = "1.8.2"
 kustomize = "5.8.3"
-k9s = "0.51.0"
-neovim = "0.12.6"
-node = "26.13.1"
+k9s = "0.60.0"
+neovim = "0.13.0"
+node = "26.15.0"
+uv = "0.13.15"
 
 # docker関連
-docker-cli = "29.10.0"
-docker-compose = "5.8.0"
-"aqua:docker/buildx" = "0.39.0" # レジストリに短縮名が無いのでバックエンドを明示
+docker-cli = "29.10.2"
+docker-compose = "5.8.1"
+"aqua:docker/buildx" = "0.39.1" # レジストリに短縮名が無いのでバックエンドを明示
 colima = "0.10.3"
-lima = "2.3.0" # colimaの依存パッケージ
+lima = "2.3.1" # colimaの依存パッケージ
