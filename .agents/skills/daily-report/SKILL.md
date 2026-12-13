@@ -45,5 +45,6 @@ description: 日報を記録するときに使う。保存先の決定方法（�
 
 1. 上記のルールに従って日報を記録する
 2. 作業用に作成した worktree とブランチを削除する（Orca 管理の worktree は `orca worktree rm`、それ以外は `git worktree remove <path>`。残ったブランチは `git branch -D <branch>`）。PR がマージ済みであることを確認してから削除する
+   - ユーザーと直接やりとりしているセッションの worktree（自分が動いている worktree）と、そこで開いているブランチは削除しない。削除はユーザーが行うので、コマンドも示さない
 3. ローカルの main ブランチを最新化する（`git checkout main && git pull`）
 4. 関連する Jira チケットがあればステータスを完了へ遷移させる（`jira-infra` skill）
