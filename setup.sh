@@ -290,6 +290,7 @@ if [ "$(uname)" = "Darwin" ]; then
   install_cask shottr               # スクリーンショットツール
   install_cask orca stablyai/orca   # コーディングエージェントの並列実行環境
   install_formula telnet
+  install_formula container
 
   # mise にも Homebrew にも無く、配布元の zip から入れるもの
   # 失敗しても後続を止めない（ネットワーク断で setup 全体が落ちないように）
