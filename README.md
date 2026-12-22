@@ -60,3 +60,54 @@ buildx は mise のレジストリに短縮名が無いので、`config.toml` �
 | `DEPRECATED: The legacy builder is deprecated` | buildx が無い → `mise install` してから `./setup.sh` |
 
 ビルドの最後に出る `View build details: docker-desktop://...` は buildx が出す案内で、Docker Desktop が無いので開けない。無視してよい。
+
+## Claude Code を隔離して動かす（claude-box）
+
+Apple container の中で Claude Code を動かす。`claude-box` を実行したディレクトリだけが `/work` にマウントされ、外部通信は許可したドメインに限られる。Apple silicon の Mac が前提。
+
+```
+claude ──(claude-internal: 外部への経路なし)── egress-proxy (squid) ──(default)── 許可ドメイン
+```
+
+- **claude-container/Dockerfile** — Claude Code 本体（`claude-code:slim`）
+- **claude-container/proxy/** — 許可ドメインだけを通すプロキシ（`egress-proxy`）。許可リストは `squid.conf` の `allowed`
+- **.zshrc の `claude-box`** — プロキシの起動、`pf` による Mac 本体への通信の遮断、Claude の起動をまとめて行う。`pf` の操作に sudo を使う
+
+ログイン情報は `~/claude-container/config` に保存される。このリポジトリには入れない。
+
+### 初回の準備
+
+```sh
+container system start
+container build -t claude-code:slim claude-container
+container build -t egress-proxy claude-container/proxy
+container network create --internal --subnet 192.168.200.0/24 claude-internal
+```
+
+### 使う
+
+```sh
+container system start  # Mac を再起動するたびに必要
+cd <プロジェクト>
+claude-box
+```
+
+### 更新する
+
+Claude Code の自動更新は止めてあるので、イメージを作り直して更新する。
+
+```sh
+container build --no-cache -t claude-code:slim claude-container
+```
+
+`squid.conf` を変えたときは、プロキシのイメージを作り直してコンテナを消す。次の `claude-box` で新しい設定のものが起動する。
+
+```sh
+container build -t egress-proxy claude-container/proxy
+container stop egress-proxy && container rm egress-proxy
+```
+
+### 防げないこと
+
+- マウントしたプロジェクトの書き換えや削除
+- 許可したドメインを経由した情報の持ち出し
